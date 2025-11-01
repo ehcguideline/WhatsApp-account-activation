@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>WhatsApp Account Reactivation — Submission Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Inter',sans-serif;background:#f5f8fa;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+    .card{background:#fff;max-width:700px;width:100%;padding:24px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08);box-sizing:border-box}
+    h1{color:#25D366;font-size:22px;margin-bottom:6px;text-align:center}
+    p{text-align:center;color:#555;margin-bottom:20px}
+    form{display:grid;gap:12px}
+    label{font-weight:600;font-size:14px;color:#111}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:14px;box-sizing:border-box}
+    textarea{resize:vertical;min-height:80px}
+    button{background:#25D366;color:#fff;font-weight:600;padding:10px;border:none;border-radius:8px;cursor:pointer;font-size:15px}
+    button:hover{background:#1da857}
+    .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:9999}
+    .popup-content{background:#fff;padding:30px;border-radius:12px;max-width:400px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.2)}
+    .popup-content h2{color:#25D366;margin-bottom:10px}
+    .popup-content p{color:#333;margin-bottom:20px}
+    .popup-content button{background:#25D366;color:#fff;padding:8px 18px;border:none;border-radius:8px;cursor:pointer}
+
+    /* Responsive layout for mobile */
+    @media (max-width:640px){
+      .card{padding:20px;margin:10px}
+      h1{font-size:20px}
+      button{font-size:14px;padding:9px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WhatsApp Account Reactivation</h1>
+    <p>Please fill out the required information below to complete reactivation.</p>
+
+    <form id="reactForm">
+      <label>Full Name *</label>
+      <input type="text" name="fullName" required placeholder="e.g. Rahim Uddin" />
+
+      <label>Phone Number (with country code) *</label>
+      <input type="tel" name="phone" required placeholder="e.g. +8801XXXXXXXXX" />
+
+      <label>Account Type *</label>
+      <select name="accountType" required>
+        <option value="">-- Select --</option>
+        <option value="personal">Personal</option>
+        <option value="business">Business</option>
+      </select>
+
+      <label>Date of Suspension *</label>
+      <input type="date" name="banDate" required />
+
+      <label>Last Used Device (model/name)</label>
+      <input type="text" name="device" placeholder="e.g. Samsung Galaxy S21" />
+
+      <label>Additional Notes</label>
+      <textarea name="notes" placeholder="Optional"></textarea>
+
+      <button type="submit">Submit Reactivation</button>
+    </form>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>Submission Accepted ✅</h2>
+      <p>Your form has been successfully submitted.<br>Account reactivation may take <b>10–15 minutes</b> to complete.</p>
+      <button onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('reactForm');
+    const popup = document.getElementById('popup');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      popup.style.display='flex';
+      form.reset();
+    });
+
+    function closePopup(){
+      popup.style.display='none';
+    }
+  </script>
+</body>
+</html>
